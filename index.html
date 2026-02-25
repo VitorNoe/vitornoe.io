@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Online resume of Vítor Luciano Cardoso Noé, bilingual systems developer with advanced English certification.">
+    <meta name="keywords" content="Vítor Luciano Cardoso Noé, Developer, Systems Development Technician, Advanced English">
+    <meta name="author" content="Vítor Luciano Cardoso Noé">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vítor Luciano Cardoso Noé - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #f0f0f0;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 0;
+            background: #000;
+        }
+
+        .center-light {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(ellipse at center, 
+                rgba(138,43,226,0.2) 0%, 
+                rgba(65,105,225,0.15) 25%,
+                rgba(138,43,226,0.1) 50%,
+                transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.7; 
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1.08);
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.5) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.03) 0px,
+                transparent 1px,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 3px
+            );
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.3;
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 5px;
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 8px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(138,43,226,0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, rgba(138,43,226,0.8), rgba(65,105,225,0.8));
+            color: white;
+            box-shadow: 0 0 15px rgba(138,43,226,0.4);
+        }
+
+        .lang-btn img {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 10% 50px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInDown 1.5s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            text-shadow: 
+                0 0 10px rgba(255,255,255,0.5),
+                0 0 30px rgba(138,43,226,0.6),
+                0 0 60px rgba(65,105,225,0.4);
+            letter-spacing: 3px;
+        }
+
+        h2 {
+            color: rgba(138,43,226,0.95);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 10px rgba(138,43,226,0.5),
+                0 0 20px rgba(65,105,225,0.3);
+        }
+
+        h2::after {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(138,43,226,0.8), rgba(65,105,225,0.8));
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(138,43,226,0.5);
+        }
+
+        h2:hover::after {
+            width: 100%;
+        }
+
+        .section {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(138,43,226,0.1),
+                inset 0 0 20px rgba(138,43,226,0.05);
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 900px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+            border: 1px solid rgba(138,43,226,0.2);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(138,43,226,0.4),
+                0 0 0 1px rgba(138,43,226,0.3),
+                inset 0 0 30px rgba(138,43,226,0.08);
+            border-color: rgba(138,43,226,0.4);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, rgba(138,43,226,0.8), rgba(65,105,225,0.8));
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-align: center;
+            flex: 1 1 calc(33% - 15px);
+            min-width: 120px;
+            cursor: pointer;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(138,43,226,0.3);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(138,43,226,0.6);
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(220,220,255,0.95));
+            color: #8B5CF6;
+        }
+
+        .programming-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .prog-item {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(138,43,226,0.4);
+            color: #a78bfa;
+            padding: 10px 18px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .prog-item:hover {
+            background: linear-gradient(135deg, rgba(138,43,226,0.6), rgba(65,105,225,0.6));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(138,43,226,0.4);
+        }
+
+        .soft-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .soft-item {
+            background: rgba(65,105,225,0.2);
+            border: 1px solid rgba(65,105,225,0.4);
+            color: #93c5fd;
+            padding: 10px 18px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .soft-item:hover {
+            background: linear-gradient(135deg, rgba(65,105,225,0.6), rgba(138,43,226,0.6));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info a {
+            color: rgba(138,43,226,0.95);
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(138,43,226,0.3);
+        }
+
+        .contact-info a:hover {
+            background: linear-gradient(135deg, rgba(138,43,226,0.8), rgba(65,105,225,0.8));
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(138,43,226,0.5);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138,43,226,0.2);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        p {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        strong {
+            color: rgba(138,43,226,0.95);
+            text-shadow: 0 0 5px rgba(138,43,226,0.3);
+        }
+
+        .education-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(20, 20, 30, 0.5);
+            border-radius: 10px;
+            border-left: 3px solid rgba(138,43,226,0.6);
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover {
+            background: rgba(30, 30, 40, 0.6);
+            border-left-color: rgba(138,43,226,1);
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 100px 5% 30px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .skills, .programming-skills, .soft-skills {
+                flex-direction: column;
+            }
+
+            .skill-item, .prog-item, .soft-item {
+                flex: 1 1 100%;
+            }
+
+            .lang-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 5px 8px;
+            }
+
+            .lang-btn {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">
+            🇺🇸 EN
+        </button>
+        <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">
+            🇧🇷 PT
+        </button>
+    </div>
+
+    <!-- Background Aurora -->
+    <canvas id="aurora"></canvas>
+    <div class="center-light"></div>
+    <div class="overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Conteúdo do Currículo -->
+    <div class="container">
+        <div class="header">
+            <h1>Vítor Luciano Cardoso Noé</h1>
+            <p data-en="High School Graduate | Systems Development Student | Advanced English Certification" 
+               data-pt="2º Grau completo | Estudante de Técnico em Desenvolvimento de Sistemas | Certificação em Inglês Avançado"></p>
+        </div>
+
+        <div class="section" id="objective">
+            <h2 data-en="Professional Objective" data-pt="Objetivo Profissional"></h2>
+            <p class="objective-text" 
+               data-en="I am seeking an internship opportunity in the systems development field, with the goal of developing my skills, growing professionally, and contributing to the company's objectives."
+               data-pt="Busco uma oportunidade de estágio na área de desenvolvimento de sistema, com o objetivo de desenvolver minhas habilidades, crescer profissionalmente e contribuir para os devidos fins."></p>
+        </div>
+
+        <div class="section" id="about">
+            <h2 data-en="About Me" data-pt="Sobre Mim"></h2>
+            <p data-en="My name is Vítor Luciano Cardoso Noé, I was born on July 7, 2005. I completed high school in 2023 and finished the advanced English course at CNA after 9 years of study. Currently, I am pursuing a Bilingual Systems Development Technical Degree at SenacRS."
+               data-pt="Meu nome é Vítor Luciano Cardoso Noé, nasci em 7 de julho de 2005. Concluí o ensino médio em 2023 e finalizei o curso de inglês avançado no CNA após 9 anos de estudos. Atualmente, estou cursando Técnico em Desenvolvimento de Sistemas Bilíngue no SenacRS."></p>
+            <p data-en="I am looking for an internship opportunity, with the goal of applying and expanding my knowledge in the technology and systems development field."
+               data-pt="Estou em busca de uma oportunidade como estagiário, com o objetivo de aplicar e expandir meus conhecimentos na área de tecnologia e desenvolvimento de sistemas."></p>
+        </div>
+
+        <div class="section" id="education">
+            <h2 data-en="Education" data-pt="Formação Acadêmica"></h2>
+            <div class="education-item">
+                <p><strong data-en="Technical Course:" data-pt="Curso Técnico:"></strong> 
+                   <span data-en="Bilingual Systems Development - SenacRS (In progress)" 
+                         data-pt="Desenvolvimento de Sistemas Bilíngue - SenacRS (Em andamento)"></span></p>
+            </div>
+            <div class="education-item">
+                <p><strong data-en="High School:" data-pt="Ensino Médio:"></strong> 
+                   <span data-en="Completed at Colégio Sinodal da Paz (2023)" 
+                         data-pt="Concluído no Colégio Sinodal da Paz (2023)"></span></p>
+            </div>
+            <div class="education-item">
+                <p><strong data-en="Advanced English:" data-pt="Inglês Avançado:"></strong> 
+                   <span data-en="Master in English - CNA (9 years of study)" 
+                         data-pt="Master in English - CNA (9 anos de curso)"></span></p>
+            </div>
+        </div>
+
+        <div class="section" id="programming">
+            <h2 data-en="Programming Languages" data-pt="Linguagens de Programação"></h2>
+            <div class="programming-skills">
+                <div class="prog-item">C++</div>
+                <div class="prog-item">Python</div>
+                <div class="prog-item">PHP</div>
+                <div class="prog-item">PLpgSQL</div>
+                <div class="prog-item">JavaScript</div>
+                <div class="prog-item">TypeScript</div>
+                <div class="prog-item">HTML</div>
+                <div class="prog-item">CSS</div>
+                <div class="prog-item">MySQL</div>
+                <div class="prog-item">Dart</div>
+                <div class="prog-item">Shell</div>
+            </div>
+        </div>
+
+        <div class="section" id="skills">
+            <h2 data-en="Technical Skills" data-pt="Habilidades Técnicas"></h2>
+            <div class="skills">
+                <div class="skill-item" data-en="Web Development" data-pt="Desenvolvimento Web"></div>
+                <div class="skill-item" data-en="MySQL Database" data-pt="Banco de Dados MySQL"></div>
+                <div class="skill-item" data-en="Advanced English" data-pt="Inglês Avançado"></div>
+                <div class="skill-item" data-en="Bilingual Communication" data-pt="Comunicação Bilíngue"></div>
+            </div>
+        </div>
+
+        <div class="section" id="soft-skills">
+            <h2 data-en="Interpersonal Skills" data-pt="Habilidades Interpessoais"></h2>
+            <div class="soft-skills">
+                <div class="soft-item" data-en="Responsibility" data-pt="Responsabilidade"></div>
+                <div class="soft-item" data-en="Dedication" data-pt="Dedicação"></div>
+                <div class="soft-item" data-en="Good Communication" data-pt="Boa Comunicação"></div>
+                <div class="soft-item" data-en="Results-Oriented" data-pt="Foco em Resultado"></div>
+                <div class="soft-item" data-en="Commitment" data-pt="Comprometimento"></div>
+                <div class="soft-item" data-en="Organization" data-pt="Organização"></div>
+                <div class="soft-item" data-en="Tech-Savvy & Creative" data-pt="Facilidade com Tecnologia e Criatividade"></div>
+            </div>
+        </div>
+
+        <div class="section" id="contact">
+            <h2 data-en="Contact" data-pt="Contato"></h2>
+            <div class="contact-info">
+                <p>📧 Email: <a href="mailto:vitorcardosonoe@gmail.com">vitorcardosonoe@gmail.com</a></p>
+                <p>📱 <span data-en="Phone:" data-pt="Telefone:"></span> <a href="tel:+5551981172070">(51) 98117-2070</a></p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span data-en="&copy; 2026 Vítor Luciano Cardoso Noé. All rights reserved."
+                  data-pt="&copy; 2026 Vítor Luciano Cardoso Noé. Todos os direitos reservados."></span>
+        </div>
+    </div>
+
+    <script>
+        // Language Toggle Function
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+            document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+            document.title = lang === 'en' 
+                ? 'Vítor Luciano Cardoso Noé - Resume' 
+                : 'Currículo de Vítor Luciano Cardoso Noé';
+            const metaDesc = document.querySelector('meta[name="description"]');
+            metaDesc.content = lang === 'en'
+                ? 'Online resume of Vítor Luciano Cardoso Noé, bilingual systems developer with advanced English certification.'
+                : 'Currículo online de Vítor Luciano Cardoso Noé, desenvolvedor de sistemas bilíngue e com certificado de inglês avançado.';
+            const elements = document.querySelectorAll('[data-en][data-pt]');
+            elements.forEach(el => {
+                const text = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-pt');
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = text;
+                } else {
+                    el.innerHTML = text;
+                }
+            });
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            setLanguage(savedLang);
+        });
+
+        // Aurora Background Animation
+        const canvas = document.getElementById('aurora');
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        let w, h, centerX, centerY;
+
+        function resize() {
+            w = canvas.width = window.innerWidth * window.devicePixelRatio;
+            h = canvas.height = window.innerHeight * window.devicePixelRatio;
+            canvas.style.width = window.innerWidth + 'px';
+            canvas.style.height = window.innerHeight + 'px';
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            centerX = window.innerWidth / 2;
+            centerY = window.innerHeight / 2;
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        let mouseX = centerX;
+        let mouseY = centerY;
+        let targetMouseX = centerX;
+        let targetMouseY = centerY;
+
+        document.addEventListener('mousemove', (e) => {
+            targetMouseX = e.clientX;
+            targetMouseY = e.clientY;
+        });
+
+        class Particle {
+            constructor() {
+                this.init();
+            }
+            
+            init() {
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
+                this.baseSize = Math.random() * 2.5 + 0.5;
+                this.size = this.baseSize;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.life = Math.random();
+                this.lifeSpeed = Math.random() * 0.003 + 0.001;
+                this.hue = Math.random() * 60 + 220;
+                this.brightness = Math.random() * 40 + 60;
+                this.pulseOffset = Math.random() * Math.PI * 2;
+            }
+            
+            update(time) {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                this.x += Math.sin(time * 0.001 + this.pulseOffset) * 0.1;
+                this.y += Math.cos(time * 0.001 + this.pulseOffset) * 0.1;
+                
+                this.life += this.lifeSpeed;
+                if (this.life > 1) this.life = 0;
+                
+                this.size = this.baseSize + Math.sin(this.life * Math.PI * 2) * 0.5;
+                
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                const maxDist = 200;
+                
+                if (dist < maxDist) {
+                    const force = (1 - dist / maxDist) * 0.5;
+                    this.x -= (dx / dist) * force * 2;
+                    this.y -= (dy / dist) * force * 2;
+                }
+                
+                if (this.x < -50 || this.x > window.innerWidth + 50 || 
+                    this.y < -50 || this.y > window.innerHeight + 50) {
+                    this.init();
+                }
+            }
+            
+            draw() {
+                const opacity = Math.sin(this.life * Math.PI) * 0.8 + 0.2;
+                
+                const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 4);
+                gradient.addColorStop(0, `hsla(${this.hue}, 100%, ${this.brightness}%, ${opacity * 0.6})`);
+                gradient.addColorStop(0.5, `hsla(${this.hue}, 100%, ${this.brightness}%, ${opacity * 0.2})`);
+                gradient.addColorStop(1, `hsla(${this.hue}, 100%, ${this.brightness}%, 0)`);
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(this.x - this.size * 4, this.y - this.size * 4, this.size * 8, this.size * 8);
+                
+                ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = [];
+        for (let i = 0; i < 120; i++) {
+            particles.push(new Particle());
+        }
+
+        const waves = [
+            { color1: '#1E3A8A', color2: '#7C3AED', offset: 0, speed: 0.00006, amplitude: 80, frequency: 0.0008, alpha: 0.12, layer: 0.3 },
+            { color1: '#3B82F6', color2: '#8B5CF6', offset: Math.PI * 0.4, speed: 0.0001, amplitude: 100, frequency: 0.001, alpha: 0.1, layer: 0.4 },
+            { color1: '#60A5FA', color2: '#A78BFA', offset: Math.PI * 0.8, speed: 0.00008, amplitude: 120, frequency: 0.0007, alpha: 0.09, layer: 0.5 },
+            { color1: '#2563EB', color2: '#9333EA', offset: Math.PI * 1.2, speed: 0.00012, amplitude: 90, frequency: 0.0012, alpha: 0.11, layer: 0.35 },
+            { color1: '#1D4ED8', color2: '#7E22CE', offset: Math.PI * 1.6, speed: 0.00007, amplitude: 110, frequency: 0.0009, alpha: 0.08, layer: 0.45 },
+            { color1: '#4F46E5', color2: '#6D28D9', offset: Math.PI * 2, speed: 0.00015, amplitude: 70, frequency: 0.0015, alpha: 0.13, layer: 0.25 },
+            { color1: '#6366F1', color2: '#8B5CF6', offset: Math.PI * 0.2, speed: 0.00009, amplitude: 95, frequency: 0.0011, alpha: 0.07, layer: 0.6 }
+        ];
+
+        let time = 0;
+
+        function drawWave(wave, t) {
+            const yCenter = window.innerHeight * wave.layer;
+            
+            const gradient = ctx.createLinearGradient(0, yCenter - 200, window.innerWidth, yCenter + 200);
+            gradient.addColorStop(0, wave.color1 + '40');
+            gradient.addColorStop(0.25, wave.color2 + '60');
+            gradient.addColorStop(0.5, wave.color1 + '80');
+            gradient.addColorStop(0.75, wave.color2 + '60');
+            gradient.addColorStop(1, wave.color1 + '40');
+            
+            ctx.fillStyle = gradient;
+            ctx.globalAlpha = wave.alpha;
+            
+            ctx.beginPath();
+            for (let x = 0; x <= window.innerWidth; x += 2) {
+                const y = yCenter + 
+                        Math.sin(x * wave.frequency + t + wave.offset) * wave.amplitude +
+                        Math.sin(x * wave.frequency * 0.5 + t * 0.6 + wave.offset) * (wave.amplitude * 0.5) +
+                        Math.cos(x * wave.frequency * 1.5 + t * 0.4) * (wave.amplitude * 0.3) +
+                        Math.sin(x * wave.frequency * 0.25 + t * 0.8) * (wave.amplitude * 0.2);
+                
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            
+            ctx.lineTo(window.innerWidth, window.innerHeight);
+            ctx.lineTo(0, window.innerHeight);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.beginPath();
+            for (let x = 0; x <= window.innerWidth; x += 2) {
+                const y = yCenter - 
+                        Math.sin(x * wave.frequency + t + wave.offset + Math.PI) * wave.amplitude * 0.6 -
+                        Math.sin(x * wave.frequency * 0.5 + t * 0.6) * (wave.amplitude * 0.35) -
+                        Math.cos(x * wave.frequency * 1.5 + t * 0.4 + Math.PI) * (wave.amplitude * 0.2);
+                
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            
+            ctx.lineTo(window.innerWidth, 0);
+            ctx.lineTo(0, 0);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.globalAlpha = 1;
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
+                this.size = Math.random() * 1.5;
+                this.alpha = Math.random() * 0.5 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.02 + 0.01;
+                this.twinkleOffset = Math.random() * Math.PI * 2;
+            }
+            
+            draw(time) {
+                const twinkle = Math.sin(time * this.twinkleSpeed + this.twinkleOffset) * 0.3 + 0.7;
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * twinkle})`;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        const stars = [];
+        for (let i = 0; i < 200; i++) {
+            stars.push(new Star());
+        }
+
+        function animate() {
+            mouseX += (targetMouseX - mouseX) * 0.05;
+            mouseY += (targetMouseY - mouseY) * 0.05;
+            
+            const bgGradient = ctx.createRadialGradient(
+                centerX, centerY, 0,
+                centerX, centerY, Math.max(window.innerWidth, window.innerHeight) * 0.8
+            );
+            bgGradient.addColorStop(0, '#0f0f1e');
+            bgGradient.addColorStop(0.3, '#0a0a15');
+            bgGradient.addColorStop(0.7, '#050508');
+            bgGradient.addColorStop(1, '#000000');
+            
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+            
+            stars.forEach(star => star.draw(time));
+            
+            const sortedWaves = [...waves].sort((a, b) => b.layer - a.layer);
+            sortedWaves.forEach(wave => {
+                drawWave(wave, time * wave.speed * 100);
+            });
+            
+            particles.forEach(particle => {
+                particle.update(time);
+                particle.draw();
+            });
+            
+            time++;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Fade in sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            const delayBetweenSections = 300;
+
+            sections.forEach((section, index) => {
+                setTimeout(() => {
+                    section.classList.add('visible');
+                }, delayBetweenSections * (index + 1));
+            });
+        });
+    </script>
+</body>
+</html>
